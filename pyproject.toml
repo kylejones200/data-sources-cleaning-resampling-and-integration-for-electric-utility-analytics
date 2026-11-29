@@ -1,24 +1,43 @@
 [project]
-name = "data-sources-cleaning-resampling-and-integration-f"
+name = "data-sources-cleaning-resampling-and-integration-for-electric-utility-analytics"
 version = "0.1.0"
+description = "Companion code for the Medium article: Data sources, cleaning, resampling, and integration for Electric Utility Analytics"
+readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "pydantic>=2.10.0",
-    "pytest>=8.0",
-    "pandas>=3.0.3",
+    "matplotlib>=3.10.0",
+    "numpy>=2.2.0",
+    "pandas>=2.3.0",
 ]
+
+[project.scripts]
+utility-data-prep = "utility_data_prep.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.11.12",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/utility_data_prep"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = ["article.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "PLR2004", "T201"]
+
+[tool.ruff.lint.per-file-ignores]
+# Magic-value checks apply to the package only; tests assert literal expectations.
+"!src/**" = ["PLR2004"]
+"tests/**" = ["T201"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."]
-
-[build-system]
-requires = ["maturin>=1.7,<2.0"]
-build-backend = "maturin"
-
-# Optional Rust extension — build with:
-#   pip install maturin && maturin develop --release -m rust/py/Cargo.toml
-[tool.maturin]
-manifest-path = "rust/py/Cargo.toml"
-module-name = "data_sources_cleaning_resampling_and_integration_for_electric_utility_analytics_rs"
-

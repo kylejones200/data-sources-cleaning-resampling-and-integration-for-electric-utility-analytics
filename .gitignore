@@ -36,3 +36,9 @@ rust/target/
 .AppleDouble
 # Backup files (may contain secrets)
 *.bak
+
+# Written by the CLI and by the article's code (both regenerate it); not committed
+/data/smart_meter_sample.csv
+# Figures the article's code saves in the working directory
+/chapter2_smart_meter_plot.png
+/chapter2_scada_frequency.png
