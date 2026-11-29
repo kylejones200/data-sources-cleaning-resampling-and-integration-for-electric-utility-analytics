@@ -1,0 +1,14 @@
+SIMULATED data: synthetic smart meter and SCADA readings from the article's generator (seed 42); no real utility measurements.
+Data source: https://raw.githubusercontent.com/kylejones200/datasets/main/synthetic/smart-meter-scada-cleaning (SHA-256 verified)
+Raw columns: smart meter ['timestamp', 'consumption_kwh'] | SCADA ['timestamp', 'frequency_hz']
+== Smart meter (AMI): load, clean, resample ==
+Wrote data/smart_meter_sample.csv
+Smart meter data loaded: 96 rows
+15-minute consumption (kWh): n=96 mean=0.8220 std=0.3871 min=0.2072 max=1.4830
+Hourly rows after resample: 24
+Hourly consumption (kWh): n=24 mean=0.8220 std=0.1933 min=0.4129 max=1.2901
+Bucket kernel (rust/ reference) matches pandas resample: True
+Saved figures/smart_meter_hourly.png
+== SCADA grid frequency ==
+Grid frequency (Hz): n=1440 mean=60.0011 std=0.0199 min=59.9352 max=60.0771
+Saved figures/scada_frequency.png

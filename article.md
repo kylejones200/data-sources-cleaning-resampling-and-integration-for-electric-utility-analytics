@@ -1,14 +1,11 @@
 ---
 author: "Kyle Jones"
 date_published: "October 6, 2025"
-date_exported_from_medium: "November 10, 2025"
+date_exported_from_medium: "November 28, 2026"
 canonical_link: "https://medium.com/@kyle-t-jones/data-sources-cleaning-resampling-and-integration-for-electric-utility-analytics-4efb4d20ee01"
 ---
 
-# Data sources, cleaning, resampling, and integration for Electric Utility Analytics Electric utilities are data-rich but often insight-poor. Every second,
-power grids generate vast amounts of telemetry from sensors, meters...
-
-::### Data sources, cleaning, resampling, and integration for Electric Utility Analytics
+# Data sources, cleaning, resampling, and integration for Electric Utility Analytics
 
 Electric utilities are data-rich but often insight-poor. Every second, power grids generate vast amounts of telemetry from sensors, meters, and control systems. Smart meters report household consumption in 15-minute intervals. SCADA systems collect voltages and currents across substations and feeders. Phasor Measurement Units stream high-resolution synchrophasor data. Enterprise Asset Management platforms house detailed records of transformers, breakers, and other field equipment. Yet despite these torrents of data, many utilities still rely on manual processes, siloed systems, and static reports.
 
@@ -16,7 +13,8 @@ The root issue is fragmentation. Operational Technology (OT) systems like SCADA 
 
 This creates tangible business problems. Maintenance crews lack predictive insights because equipment health data remains disconnected from condition monitoring sensors. Grid operators cannot fully leverage weather and demand data together to anticipate loading risks. Regulatory compliance reporting is tedious because data for audits is scattered across incompatible formats. The cost of inefficiency is high: missed opportunities to optimize investments, reduce outages, and improve customer satisfaction.
 
-### The Analytics Solution: Preparing Data for Machine Learning
+# The Analytics Solution: Preparing Data for Machine Learning
+
 Analytics begins with data readiness. To make machine learning work for utilities, data must be accessible, reliable, and modeled in ways that reflect grid realities. This project focuses on the mechanics of preparing utility data for analysis. We will address three fundamental tasks.
 
 First, data cleaning. Utility data is often noisy, containing gaps, duplicates, or faulty readings. Sensors malfunction, meters fail, and logs contain inconsistent timestamps. Cleaning requires handling missing values, removing erroneous spikes, and reconciling mismatched units or formats.
@@ -27,14 +25,16 @@ Third, feature integration. Meaningful analytics often emerges when multiple dat
 
 By addressing these steps systematically, utilities can unlock the full value of their data. Properly prepared datasets feed into machine learning models that predict failures, forecast load, and support data-driven investment planning.
 
-### From Raw Records to Actionable Signals
+# From Raw Records to Actionable Signals
+
 A typical example is transformer monitoring. SCADA data may include transformer load and oil temperature, while EAM holds the installation date and maintenance history. By joining these, we can calculate load-to-age stress factors, compare them across similar units, and flag transformers at higher risk of failure. Without integrated data, such insights remain invisible.
 
 Another example is storm readiness. Outage records stored in OMS systems can be combined with feeder vegetation data and historical weather records. By cleaning and aligning these datasets, we can train models that predict which circuits are most likely to fail during high winds. This directly informs crew staging and vegetation management priorities.
 
 These cases highlight a recurring theme: data silos hide patterns that cross organizational boundaries. Preparing data for analytics is as much about breaking down silos as it is about technical preprocessing.
 
-### Transition to the Demo
+# Transition to the Demo
+
 In this demo, we will work with synthetic smart meter and SCADA datasets to illustrate practical data preparation steps. You will:
 
 - Load raw time series datasets and inspect their structure.
@@ -133,5 +133,6 @@ if __name__ == "__main__":
     plot_scada(df_scada)
 ```
 
+![](https://cdn-images-1.medium.com/max/1200/1*7-LeSBTwNKNTlEPoTsxUhg.png)
 
-::
+![](https://cdn-images-1.medium.com/max/800/1*LB-oyj9JP_b2Fj3dOcIGNw.png)
